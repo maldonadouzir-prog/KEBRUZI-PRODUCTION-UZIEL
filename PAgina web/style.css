@@ -1,0 +1,236 @@
+
+:root {
+    --fondo: #eceaf1;
+    --fondo-claro: #cf4851;
+    --texto: #030305;
+    --texto-suave: #040507;
+    --acento: #040c05;
+    --acento-oscuro: #f8f8f8;
+}
+
+/* CONFIGURACIÓN GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: "Fredoka", system-ui, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin-inline: auto;
+}
+
+/* BARRA DE NAVEGACIÓN */
+.barra-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 4%;
+    background: var(--fondo-claro);
+}
+
+.logo {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--acento);
+}
+
+.navbar ul {
+    display: flex;
+    gap: 28px;
+}
+
+.navbar a {
+    padding: 6px 2px;
+    border-bottom: 2px solid transparent;
+}
+
+.navbar a:hover,
+.navbar a:focus-visible {
+    border-bottom-color: var(--acento);
+}
+
+/* MENÚ HAMBURGUESA */
+#menu-toggle {
+    display: none;
+}
+
+.menu-boton {
+    display: none;
+    cursor: pointer;
+}
+
+.menu-icono {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+/* PORTADA */
+.header-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding-block: 70px;
+}
+
+.header-txt h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+.header-txt p {
+    color: var(--texto-suave);
+    max-width: 48ch;
+    margin-bottom: 28px;
+}
+
+.header-img img {
+    width: 100%;
+    border-radius: 16px;
+}
+
+/* BOTONES */
+.btn-1 {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 999px;
+    background: var(--acento);
+    color: var(--acento-oscuro);
+    font-weight: 700;
+    transition: transform 0.15s ease;
+}
+
+.btn-1:hover,
+.btn-1:focus-visible {
+    transform: translateY(-2px);
+}
+
+/* SECCIÓN DE JUEGOS */
+.juegos {
+    display: grid;
+    gap: 56px;
+    padding-block: 60px;
+}
+
+.juego {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    gap: 36px;
+}
+
+/* INVERSIÓN DEL SEGUNDO JUEGO */
+.juego:nth-child(even) img {
+    order: 2;
+}
+
+.juego img {
+    width: 100%;
+    border-radius: 16px;
+}
+
+.juego-info h2 {
+    font-size: 1.9rem;
+    margin-bottom: 4px;
+}
+
+.genero {
+    color: var(--acento);
+    margin-bottom: 14px;
+}
+
+.juego-info p:not(.genero) {
+    color: var(--texto-suave);
+    max-width: 62ch;
+}
+
+.juego-info .btn-1 {
+    margin-top: 22px;
+}
+
+/* PIE DE PÁGINA */
+.footer {
+    padding: 28px 4%;
+    text-align: center;
+    background: var(--fondo-claro);
+    color: var(--texto-suave);
+}
+
+/* ADAPTACIÓN PARA CELULARES Y TABLETS */
+@media (max-width: 768px) {
+
+    /* Mostrar botón hamburguesa */
+    .menu-boton {
+        display: block;
+    }
+
+    /* Ocultar menú inicialmente */
+    .navbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        background: var(--fondo-claro);
+        display: none;
+    }
+
+    /* Mostrar menú al presionar la imagen */
+    #menu-toggle:checked ~ .navbar {
+        display: block;
+    }
+
+    .navbar ul {
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 4% 18px;
+    }
+
+    .navbar a {
+        display: block;
+        padding: 10px 0;
+    }
+
+    /* Adaptar contenido a una columna */
+    .header-content,
+    .juego {
+        grid-template-columns: 1fr;
+    }
+
+    /* Quitar inversión de imágenes */
+    .juego:nth-child(even) img {
+        order: 0;
+    }
+}
